@@ -1,55 +1,54 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 0.0.0 -> 1.0.0
+- List of modified principles:
+  - [PRINCIPLE_1_NAME] -> I. Clean Code and Separation of Concerns
+  - [PRINCIPLE_2_NAME] -> II. Comprehensive and Isolated Testing
+  - [PRINCIPLE_3_NAME] -> III. Spec-Driven Development (SDD)
+  - [PRINCIPLE_4_NAME] -> IV. Modern Python and Tooling
+  - [PRINCIPLE_5_NAME] -> V. Clear, Consistent, and Actionable Documentation
+  - [PRINCIPLE_6_NAME] -> VI. Robust Error Handling
+- Added sections:
+  - Project Structure
+  - Development Workflow
+- Removed sections: None
+- Templates requiring updates: None
+- Follow-up TODOs: None
+-->
+# Todo In-Memory Console App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Clean Code and Separation of Concerns
+Code must be written for readability and maintainability. Follow SOLID principles and ensure a clear separation between business logic, data handling, and presentation layers. Components must be small, focused, and unit-testable.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Comprehensive and Isolated Testing
+Every functional unit MUST have corresponding unit tests. Tests must be independent and repeatable. Mocks and stubs should be used to isolate components and ensure that tests focus on a single unit of behavior. Code coverage should be monitored to identify untested areas.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Spec-Driven Development (SDD)
+All development work MUST begin with a specification (`spec.md`). The spec defines the "what" and "why," and must be approved before implementation begins. The development process follows a `spec -> plan -> tasks -> code` flow.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Modern Python and Tooling
+The project MUST use Python 3.13 or newer. All code MUST include type hints. `uv` is the designated tool for package and virtual environment management. Standard formatting (`black`, `ruff`) and linting tools will be enforced automatically.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Clear, Consistent, and Actionable Documentation
+All public functions, classes, and modules must have clear docstrings explaining their purpose, arguments, and return values. The `README.md` will serve as the single source of truth for project setup and usage. The `constitution.md` file will serve as the single source of truth for development decisions.
 
-### [PRINCIPLE_6_NAME]
+### VI. Robust Error Handling
+The application must handle errors gracefully. Use specific exceptions for different error conditions. Avoid catching generic `Exception`. Provide clear error messages to the user.
 
+## Project Structure
+- `/src`: Main application source code.
+- `/specs-history`: Archive of all specifications and related design documents.
+- `/tests`: All unit and integration tests.
+- `constitution.md`: This document.
+- `README.md`: Setup, installation, and usage instructions.
+- `GEMINI.md`: Specific instructions for interacting with the Gemini agent.
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+All changes are introduced via Pull Requests (PRs). A PR must be linked to a task derived from an approved spec. All automated checks (linting, testing) must pass before a PR can be merged. Code reviews are required.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution is the highest authority on development standards. Any deviation requires a formal amendment to this document. Amendments are proposed via a PR and require team consensus. All development artifacts (specs, code, reviews) must align with these principles.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-06 | **Last Amended**: 2025-12-06
