@@ -1,0 +1,19 @@
+# Ignore editor files
+.vscode/
+.idea/
+
+# Ignore build artifacts
+build/
+dist/
+*.pyc
+__pycache__/
+
+# Ignore environment variables
+.env
+
+# Ignore logs
+*.log
+
+# Explicitly do NOT ignore history/ and specs/
+!history/
+!specs/
